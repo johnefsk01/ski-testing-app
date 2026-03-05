@@ -1,0 +1,140 @@
+
+body{font-family: verdana;
+    background-color: lightblue;}
+
+
+h1,h2{
+    color: #d78f8f;
+    text-align: center;
+    }
+h1{font-size: 40px;}
+h2{font-size: 30px;}
+
+
+.left-side {
+    position: fixed;
+    left: 150px;
+    top: 150px;
+             }
+
+
+.content-table {
+    margin-top: 20px;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 12px;
+
+}
+
+.content-table th {
+    background-color: #d78f8f;
+    color: white;
+    padding: 12px;
+    text-align: left;
+    font-size: 16px;
+
+}
+
+.content-table td {
+    padding: 12px;
+    border: 1px solid black;
+    text-align: center;
+
+}
+
+.right-side{
+    position: fixed;
+    right:150px;
+    top: 150px;}
+
+
+input[type="checkbox"] {
+  transform:scale(2, 2);
+}
+input[type="radio"]  {
+    transform:scale(1.5, 1.5);
+}
+
+
+.ski_fields input[type="text"] {
+    width: 100%;
+    height: 30px;
+    padding: 3px;
+}
+.left-test input {
+    height: 20px;
+    padding: 3px;
+}
+
+.ski_fields input[type="number"] {
+    width: 100%;
+    height: 30px;
+    padding: 3px;
+}
+
+.left-test{
+    position: fixed;
+    left: 300px;
+    top:150px;
+}
+.right-test{
+    position: fixed;
+    right:300px;
+    top:150px;
+}
+
+
+.edit_ski input {
+    width: 300px;
+    height: 35px;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.edit_ski form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    top: 150px;
+}
+
+.test-button {
+    width: 100%;
+    padding: 30px;
+    border-radius: 30px;
+    background-color: #d78f8f;
+    font-size: 15px;
+    color: black;
+    cursor: pointer;
+}
+.test-button:hover{background-color: #e67878;}
+
+.ski_button {
+    width:100%;
+    padding: 10px;
+    border-radius: 15px;
+    background-color: #d78f8f;
+    font-size: 15px;
+    color: black;
+    cursor: pointer;
+    position: relative;
+    top: 20%;
+
+}
+.ski_button:hover{background-color: #e67878;}
+
+.edit-button {
+    width: 50%;
+    position: fixed;
+    bottom: 20%;
+    padding: 30px;
+    border-radius: 30px;
+    background-color: #d78f8f;
+
+
+}
+.edit-button:hover{
+    background-color: #e67878;
+    cursor: pointer;
+}

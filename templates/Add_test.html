@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>New test</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+</head>
+<body>
+
+    <div class="test_container">
+        <h1>Create New Test:</h1>
+        <div class="left-test">
+                <h2>Test conditions</h2>
+                <form method="POST" action="/add_test">
+
+                <label>Title</label>
+                <input type="text" name="name">
+                <br><br>
+
+                <label>Date</label>
+                <input type="date" name="test_date" required>
+                <br><br>
+
+                <label>Location</label>
+                <input type="text" name="location" required>
+                <br><br>
+
+                <label>Air Temperature</label>
+                <input type="number" name="air_temperature" required>&deg;C
+                <br><br>
+
+                <label>Snow Temperature</label>
+                <input type="number" name="snow_temperature" max="0">&deg;C
+                <br><br>
+
+                <label>Air Humidity</label>
+                <input type="number" name="air_humidity" min="0" max="100">%
+                <br><br>
+
+                <label>Snow Humidity</label>
+                <input type="number" name="snow_humidity" min="0" max="100">%
+                <br><br>
+
+                <div class="snow_type_selection">
+                    <label>Snow type</label><br>
+
+                    <input type="radio" name="snow_type_id" value="1"> Artificial Snow<br>
+                    <input type="radio" name="snow_type_id" value="2"> Transformed Snow<br>
+                    <input type="radio" name="snow_type_id" value="3"> New snow<br>
+                    <input type="radio" name="snow_type_id" value="4"> Wet snow<br>
+                    <input type="radio" name="snow_type_id" value="5"> Icy snow<br>
+                    <input type="radio" name="snow_type_id" value="6"> Mixed Snow<br>
+                </div>
+
+        </div>
+
+        <div class="right-test">
+            <h2>Test Results</h2>
+            <table class="ski_selector">
+                <tr>
+                    <th>Select</th>
+                    <th>Ranking</th>
+                    <th>Ski_ID</th>
+                    <th>Name</th>
+                    <th>Grind</th>
+
+                </tr>
+
+
+                {% for ski in skis %}
+                <tr>
+
+                    <td><input type="checkbox" name="ski_id" value="{{ ski[0] }}"></td>
+                    <td><input type="number" name="rank_{{ ski[0] }}" min="1"></td>
+
+                    <td>{{ ski[1] }}</td>
+                    <td>{{ ski[2] }}</td>
+                    <td>{{ ski[3] }}</td>
+
+                </tr>
+                {% endfor %}
+            </table>
+             <br>
+            <button class="test-button" type="submit">Create Test</button>
+            </form>
+
+
+
+
+
+
+
+
+
+        </div>
+
+    </div>
+
+</body>
+</html>

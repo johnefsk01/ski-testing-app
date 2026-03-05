@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Test Details</h1>
+
+<div class="right-test">
+    <h2> Test-info </h2>
+
+        <table class="content-table">
+
+            <tr>
+             <th>Title:</th>
+             <td>{{ test[1] }}</td>
+            </tr>
+            <tr>
+             <th>Date:</th>
+             <td>{{ test[2] }}</td>
+            </tr>
+            <tr>
+             <th>Location:</th>
+             <td>{{ test[3] }}</td>
+            </tr>
+            <tr>
+             <th> Air Temperature:</th>
+             <td>{{ test[4] }}&deg;C</td>
+            </tr>
+            <tr>
+                <th> Snow Temperature:</th>
+                <td>{{ test[5] }}&deg;C</td>
+            </tr>
+            <tr>
+                <th> Air Humidity:</th>
+                <td>{{ test[6] }}%</td>
+            </tr>
+            <tr>
+                <th> Snow Humidity:</th>
+                <td>{{ test[7] }}%</td>
+            </tr>
+            <tr>
+                <th> Snow Type:</th>
+                <td>{{ test[9] }}</td>
+            </tr>
+        </table>
+</div>
+
+
+
+<div class="left-test">
+    <h2>Results</h2>
+    <table class="content-table">
+        <tr>
+            <th>Internal ID</th>
+            <th>Name</th>
+            <th>Grind</th>
+            <th>Rank</th>
+
+        </tr>
+
+        {% for row in results %}
+        <tr>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[4] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br><br>
+    <a href="/edit_test/{{test[0]}}"> <button class="ski_button" type="submit">Edit Test</button> </a>
+</div>
+
+<br>
+
+</body>
+</html>

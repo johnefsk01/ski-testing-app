@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ski Tester</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+</head>
+<body>
+
+<h1>Ski Tester
+</h1>
+
+
+
+<div class="container">
+    <div class="left-side">
+        <h2> Ski Collection</h2>
+
+        <table class="content-table">
+            <tr>
+                <th>Ski_ID</th>
+                <th>Name</th>
+                <th>Grind</th>
+                <th>Edit</th>
+                <th>Delete</th>
+            </tr>
+
+        {% for ski in skis %}
+        <tr>
+            <td>{{ ski[1] }}</td>
+            <td>{{ ski[2] }}</td>
+            <td>{{ ski[3] }}</td>
+            <td>
+
+            <a href="/edit_ski/{{ ski[0] }}">Edit</a>
+            </td>
+            <td>
+                <a href="/delete_ski/{{ ski[0] }}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+        </table>
+        <h2>Add Ski</h2>
+        <div class="ski_fields">
+            <form method="POST" action="/add_ski">
+                <label>Ski ID:</label>
+                <input type="number" name="internal_id" required>
+                <br><br>
+                <label>Name:</label>
+                <input type="text" name="name" required>
+                <br><br>
+                <label>Grind:</label>
+                <input type="text" name="grind">
+                <br><br>
+                <button class="ski_button" type="submit">Add Ski</button>
+            </form>
+        </div>
+
+    </div>
+
+    <div class="right-side">
+        <h2>
+            Ski Tests
+        </h2>
+        <table class="content-table">
+            <tr>
+             <th>Date</th>
+             <th>Location</th>
+             <th> Air Temperature</th>
+             <th> Snow type</th>
+             <th> Winner ID</th>
+             <th>Details</th>
+             <th>Delete</th>
+            </tr>
+
+            {% for test in tests %}
+            <tr>
+                <td>{{ test[1] }}</td>
+                <td>{{ test[2] }}</td>
+                <td>{{ test[3]}}</td>
+                <td>{{ test[4]}}</td>
+                <td>{{ test[5]}}</td>
+                <td><a href="/test_details/{{ test[0] }}">More Details</a></td>
+                <td><a href="/delete_test/{{ test[0] }}">Delete</a></td>
+
+            </tr>
+            {% endfor %}
+        </table>
+        <br><br>
+        <a href="/new_test">
+         <button class="test-button" type="submit" >New Test</button>
+        </a>
+    </div>
+
+
+
+</div>
+</body>
+</html>

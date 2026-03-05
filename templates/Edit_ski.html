@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Ski</title>
+  <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+</head>
+<body>
+<div class="edit_ski">
+  <form method="POST" action="/update_ski/{{ ski[0] }}">
+    <label> Ski_id: </label>
+    <input type= "number" name="internal_id" value="{{ski[1]}}" required>
+    <br><br>
+    <label>Name:</label>
+    <input type="text" name="name"  value="{{ski[2]}}" required>
+    <br><br>
+    <label>Grind:</label>
+    <input type="text" name="grind" value="{{ski[3]}}">
+    <br><br>
+
+    <button class="edit-button" type="submit">Save Changes</button>
+  </form>
+</div>
+
+</body>
+</html>
